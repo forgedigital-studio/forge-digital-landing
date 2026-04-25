@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forge Digital by Erick Guzmán — AI Automation, Custom Software & Web Systems</title>
+  <meta name="description" content="Forge Digital by Erick Guzmán: software custom, automatización con AI, dashboards y sitios web para negocios reales en US y México." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#0a0a0b',
+            panel:  '#111113',
+            line:   '#1d1d20',
+            line2:  '#2a2a2e',
+            dim:    '#8a8a90',
+            faint:  '#5a5a60',
+            bone:   '#ededee',
+            warm:   '#d4b896',
+          },
+          fontFamily: {
+            sans:    ['Inter', 'sans-serif'],
+            serif:   ['"Instrument Serif"', 'serif'],
+            mono:    ['"JetBrains Mono"', 'monospace'],
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+    html, body { background: #0a0a0b; color: #ededee; }
+    body { font-family: 'Inter', sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; }
+
+    .serif { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.02em; }
+    .italic-serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Subtle reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s cubic-bezier(0.2,0.8,0.2,1), transform 0.9s cubic-bezier(0.2,0.8,0.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0b; }
+    ::-webkit-scrollbar-thumb { background: #1d1d20; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2a2a2e; }
+
+    /* Underline nav */
+    .nav-link { position: relative; transition: color 0.2s ease; }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -6px;
+      height: 1px; background: #ededee; transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.2,0.8,0.2,1);
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* Hover underline for links */
+    .u-link { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .u-link::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
+      height: 1px; background: currentColor; opacity: 0.3;
+      transition: opacity 0.25s ease;
+    }
+    .u-link:hover::after { opacity: 1; }
+
+    /* Noise texture overlay */
+    .noise::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.92  0 0 0 0 0.92  0 0 0 0 0.93  0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      mix-blend-mode: overlay; opacity: 0.25;
+    }
+
+    /* Project row hover */
+    .work-row { transition: background 0.35s ease, padding 0.35s ease; }
+    .work-row:hover { background: rgba(237,237,238,0.02); }
+    .work-row:hover .work-arrow { transform: translateX(4px); opacity: 1; }
+    .work-arrow { transition: transform 0.35s ease, opacity 0.35s ease; opacity: 0.4; }
+
+    /* Button base */
+    .btn { transition: all 0.25s cubic-bezier(0.2,0.8,0.2,1); }
+    .btn-primary {
+      background: #ededee; color: #0a0a0b; font-weight: 500;
+    }
+    .btn-primary:hover { background: #ffffff; transform: translateY(-1px); }
+    .btn-ghost {
+      border: 1px solid #2a2a2e; color: #ededee;
+    }
+    .btn-ghost:hover { border-color: #5a5a60; background: rgba(237,237,238,0.03); }
+
+    /* Subtle grid backdrop only in hero */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(237,237,238,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(237,237,238,0.035) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 90%);
+    }
+
+    /* Marquee for clients strip — subtle */
+    @keyframes drift { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .drift { animation: drift 40s linear infinite; }
+
+    /* Serif italic accent */
+    .accent-it { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #d4b896; letter-spacing: -0.01em; }
+
+    /* Case card */
+    .case {
+      border: 1px solid #1d1d20;
+      background: #0d0d0e;
+      transition: border-color 0.3s ease;
+    }
+    .case:hover { border-color: #2a2a2e; }
+
+    /* Browser chrome mock */
+    .chrome-bar {
+      background: #0a0a0b;
+      border-bottom: 1px solid #1d1d20;
+    }
+    .chrome-dot { width: 9px; height: 9px; border-radius: 9999px; background: #2a2a2e; }
+
+    /* Clamp helper */
+    .clamp-2 {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="antialiased relative">
+
+<!-- ───────────────────────── NAVIGATION ───────────────────────── -->
+<nav class="fixed w-full z-50 border-b border-line backdrop-blur-xl" style="background: rgba(10,10,11,0.72);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center justify-between h-16">
+
+      <a href="#" class="flex items-center gap-3">
+        <span class="w-2 h-2 bg-bone rounded-full"></span>
+        <span class="serif text-xl text-bone tracking-tightest">Forge Digital <span class="text-dim font-normal">by Erick Guzmán</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-10 text-sm font-normal text-dim">
+        <a href="#work"     class="nav-link hover:text-bone">Projects</a>
+        <a href="#services" class="nav-link hover:text-bone">What I build</a>
+        <a href="#about"    class="nav-link hover:text-bone">About</a>
+        <a href="#contact"  class="nav-link hover:text-bone">Contact</a>
+      </div>
+
+      <a href="#contact"
+         class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm btn btn-primary">
+        Work with me
+        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      </a>
+
+      <button id="menu-btn" class="md:hidden text-dim hover:text-bone p-2">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-line mt-2">
+      <div class="flex flex-col gap-4 text-sm text-dim">
+        <a href="#work" class="hover:text-bone">Projects</a>
+        <a href="#services" class="hover:text-bone">What I build</a>
+        <a href="#about" class="hover:text-bone">About</a>
+        <a href="#contact" class="hover:text-bone">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ───────────────────────── HERO ───────────────────────── -->
+<section class="relative min-h-screen flex items-center overflow-hidden pt-16">
+
+  <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-24 w-full">
+
+    <!-- top meta strip -->
+    <div class="flex items-center justify-between text-xs mono text-faint uppercase tracking-[0.2em] mb-24 reveal">
+      <span>Software Builder — Est. 2024</span>
+      <span class="hidden md:inline">US · MX</span>
+      <span>Selected work / 2026</span>
+    </div>
+
+    <div class="max-w-5xl">
+      <h1 class="serif text-[clamp(3.5rem,9vw,9.5rem)] leading-[0.95] tracking-tightest text-bone reveal" style="transition-delay:0.05s">
+        I build digital<br/>
+        <span class="italic-serif accent-it">systems that work</span><br/>
+        in the real world.
+      </h1>
+
+      <div class="grid md:grid-cols-12 gap-8 mt-16 reveal" style="transition-delay:0.18s">
+        <div class="md:col-span-1 text-xs mono text-faint uppercase tracking-[0.2em] pt-1">
+          ↳ Forge Digital
+        </div>
+        <p class="md:col-span-6 text-lg md:text-xl text-dim leading-relaxed font-light">
+          Soy Erick Guzmán. Diseño y construyo software custom, automatizaciones con AI, dashboards y sitios web para negocios que necesitan herramientas claras, rápidas y usables.
+        </p>
+        <div class="md:col-span-5 flex flex-wrap items-start gap-3 md:justify-end">
+          <a href="#work" class="btn btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm">
+            View projects
+            <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+          </a>
+          <a href="#contact" class="btn btn-ghost inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm">
+            Talk to me
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom stat strip -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-y-8 mt-32 pt-10 border-t border-line reveal" style="transition-delay:0.28s">
+      <div>
+        <div class="serif text-5xl md:text-6xl text-bone tracking-tightest">04</div>
+        <div class="text-xs mono text-faint uppercase tracking-[0.18em] mt-2">Projects built</div>
+      </div>
+      <div>
+        <div class="serif text-5xl md:text-6xl text-bone tracking-tightest">85<span class="accent-it text-4xl">%</span></div>
+        <div class="text-xs mono text-faint uppercase tracking-[0.18em] mt-2">Faster workflows</div>
+      </div>
+      <div>
+        <div class="serif text-5xl md:text-6xl text-bone tracking-tightest">2</div>
+        <div class="text-xs mono text-faint uppercase tracking-[0.18em] mt-2">Countries · One codebase</div>
+      </div>
+      <div>
+        <div class="serif text-5xl md:text-6xl text-bone tracking-tightest">1<span class="accent-it text-4xl">:1</span></div>
+        <div class="text-xs mono text-faint uppercase tracking-[0.18em] mt-2">Direct builder</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-faint text-[10px] mono uppercase tracking-[0.25em] flex items-center gap-2">
+    <span class="w-6 h-px bg-line2"></span> Scroll
+  </div>
+</section>
+
+
+<!-- ───────────────────────── SERVICES ───────────────────────── -->
+<section id="services" class="relative py-32 border-t border-line">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid md:grid-cols-12 gap-8 mb-20">
+      <div class="md:col-span-4 text-xs mono text-faint uppercase tracking-[0.2em] reveal">
+        (01) — What I build
+      </div>
+      <h2 class="md:col-span-8 serif text-4xl md:text-6xl text-bone tracking-tightest leading-[1.05] reveal" style="transition-delay:0.06s">
+        Practical systems for<br/>
+        <span class="italic-serif accent-it">real business problems.</span>
+      </h2>
+    </div>
+
+    <div class="divide-y divide-line border-y border-line">
+
+      <div class="grid md:grid-cols-12 gap-8 py-10 reveal">
+        <div class="md:col-span-1 text-xs mono text-faint">01</div>
+        <div class="md:col-span-3">
+          <h3 class="serif text-2xl md:text-3xl text-bone tracking-tightest">AI Automation</h3>
+        </div>
+        <p class="md:col-span-6 text-dim leading-relaxed font-light">
+          I connect AI to the repetitive workflows that slow teams down: scheduling, invoices, customer follow-ups, intake forms, internal notes and handoffs.
+        </p>
+        <div class="md:col-span-2 text-xs mono text-faint uppercase tracking-[0.15em] flex items-start md:justify-end">
+          <span>Workflows · Agents · APIs</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-8 py-10 reveal" style="transition-delay:0.06s">
+        <div class="md:col-span-1 text-xs mono text-faint">02</div>
+        <div class="md:col-span-3">
+          <h3 class="serif text-2xl md:text-3xl text-bone tracking-tightest">Custom SaaS</h3>
+        </div>
+        <p class="md:col-span-6 text-dim leading-relaxed font-light">
+          Full-stack apps built around the way a business actually operates: invoicing, fleet tools, appointment systems, client portals and internal operations.
+        </p>
+        <div class="md:col-span-2 text-xs mono text-faint uppercase tracking-[0.15em] flex items-start md:justify-end">
+          <span>Next.js · Supabase · Stripe</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-8 py-10 reveal" style="transition-delay:0.12s">
+        <div class="md:col-span-1 text-xs mono text-faint">03</div>
+        <div class="md:col-span-3">
+          <h3 class="serif text-2xl md:text-3xl text-bone tracking-tightest">Web Presence</h3>
+        </div>
+        <p class="md:col-span-6 text-dim leading-relaxed font-light">
+          Fast, mobile-first landing pages that explain the business clearly, build trust quickly and give customers a simple next step.
+        </p>
+        <div class="md:col-span-2 text-xs mono text-faint uppercase tracking-[0.15em] flex items-start md:justify-end">
+          <span>Design · Build · Deploy</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ───────────────────────── WORK — INDEX + CASES ───────────────────────── -->
+<section id="work" class="relative py-32 border-t border-line">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid md:grid-cols-12 gap-8 mb-20">
+      <div class="md:col-span-4 text-xs mono text-faint uppercase tracking-[0.2em] reveal">
+        (02) — Selected projects
+      </div>
+      <h2 class="md:col-span-8 serif text-4xl md:text-6xl text-bone tracking-tightest leading-[1.05] reveal" style="transition-delay:0.06s">
+        Built for shops, clinics<br/>
+        and service teams.
+      </h2>
+    </div>
+
+    <!-- INDEX TABLE -->
+    <div class="border-y border-line mb-32">
+      <div class="hidden md:grid grid-cols-12 gap-6 px-2 py-4 text-xs mono text-faint uppercase tracking-[0.18em] border-b border-line">
+        <div class="col-span-1">№</div>
+        <div class="col-span-4">Project</div>
+        <div class="col-span-3">Client / Sector</div>
+        <div class="col-span-2">Year</div>
+        <div class="col-span-2 text-right">Status</div>
+      </div>
+
+      <a href="#case-easygarage" class="work-row grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-6 px-2 py-6 border-b border-line reveal">
+        <div class="md:col-span-1 text-xs mono text-faint">01</div>
+        <div class="col-span-2 md:col-span-4 flex items-center gap-3">
+          <span class="serif text-2xl md:text-3xl text-bone tracking-tightest">EasyGarage</span>
+          <i data-lucide="arrow-down-right" class="w-4 h-4 text-faint work-arrow"></i>
+        </div>
+        <div class="md:col-span-3 text-sm text-dim">Auto repair SaaS · US & MX</div>
+        <div class="md:col-span-2 text-sm mono text-dim">2025 — now</div>
+        <div class="md:col-span-2 text-right"><span class="text-xs mono text-bone uppercase tracking-[0.15em]">● Live</span></div>
+      </a>
+
+      <a href="#case-talis" class="work-row grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-6 px-2 py-6 border-b border-line reveal" style="transition-delay:0.04s">
+        <div class="md:col-span-1 text-xs mono text-faint">02</div>
+        <div class="col-span-2 md:col-span-4 flex items-center gap-3">
+          <span class="serif text-2xl md:text-3xl text-bone tracking-tightest">Tali's Auto Repair</span>
+          <i data-lucide="arrow-down-right" class="w-4 h-4 text-faint work-arrow"></i>
+        </div>
+        <div class="md:col-span-3 text-sm text-dim">Landing page · Madison, WI</div>
+        <div class="md:col-span-2 text-sm mono text-dim">2025</div>
+        <div class="md:col-span-2 text-right"><span class="text-xs mono text-bone uppercase tracking-[0.15em]">● Live</span></div>
+      </a>
+
+      <a href="#case-edm" class="work-row grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-6 px-2 py-6 border-b border-line reveal" style="transition-delay:0.08s">
+        <div class="md:col-span-1 text-xs mono text-faint">03</div>
+        <div class="col-span-2 md:col-span-4 flex items-center gap-3">
+          <span class="serif text-2xl md:text-3xl text-bone tracking-tightest">EDM Diagnósticos</span>
+          <i data-lucide="arrow-down-right" class="w-4 h-4 text-faint work-arrow"></i>
+        </div>
+        <div class="md:col-span-3 text-sm text-dim">Medical imaging · Dashboard</div>
+        <div class="md:col-span-2 text-sm mono text-dim">2026</div>
+        <div class="md:col-span-2 text-right"><span class="text-xs mono text-warm uppercase tracking-[0.15em]">◐ Demo</span></div>
+      </a>
+
+      <a href="#case-cleantrack" class="work-row grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-6 px-2 py-6 reveal" style="transition-delay:0.12s">
+        <div class="md:col-span-1 text-xs mono text-faint">04</div>
+        <div class="col-span-2 md:col-span-4 flex items-center gap-3">
+          <span class="serif text-2xl md:text-3xl text-bone tracking-tightest">CleanTrack</span>
+          <i data-lucide="arrow-down-right" class="w-4 h-4 text-faint work-arrow"></i>
+        </div>
+        <div class="md:col-span-3 text-sm text-dim">Cleaning co. · Attendance</div>
+        <div class="md:col-span-2 text-sm mono text-dim">2026</div>
+        <div class="md:col-span-2 text-right"><span class="text-xs mono text-warm uppercase tracking-[0.15em]">◐ Demo</span></div>
+      </a>
+    </div>
+
+
+    <!-- ─── CASE 01: EasyGarage ─── -->
+    <article id="case-easygarage" class="case rounded-none mb-24 reveal">
+      <div class="p-8 md:p-14">
+
+        <div class="flex items-start justify-between gap-6 mb-10">
+          <div class="flex items-start gap-5">
+            <span class="text-xs mono text-faint pt-3">(01)</span>
+            <div>
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <h3 class="serif text-4xl md:text-5xl text-bone tracking-tightest">EasyGarage</h3>
+                <span class="text-xs mono text-bone uppercase tracking-[0.15em] px-2 py-1 border border-line2 rounded-full">Live · SaaS</span>
+              </div>
+              <p class="text-dim text-base leading-relaxed max-w-2xl font-light">
+                Shop management software for small auto repair businesses. Built from scratch because nothing on the market was simple enough — or affordable enough — for 1–5 mechanic shops in the US and Mexico.
+              </p>
+            </div>
+          </div>
+          <a href="https://easygarage.app" target="_blank" rel="noopener"
+             class="btn btn-ghost hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm whitespace-nowrap">
+            easygarage.app
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-10 md:gap-12 mb-12">
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Problem</div>
+            <p class="text-dim text-sm leading-relaxed font-light">
+              Small shops ran on paper, WhatsApp screenshots, and Excel. TekMetric and Mitchell1 cost $200–400/mo and require training. Invoices got lost, appointments were missed, estimates looked amateur.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Approach</div>
+            <p class="text-dim text-sm leading-relaxed font-light">
+              A focused SaaS platform: invoice & estimate builder, customer CRM, appointments, VIN decoder, WhatsApp sending, bilingual (ES/EN), multi-country (US/MX currency + tax) — and a fleet mode — all under $50/mo.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Outcome</div>
+            <ul class="text-dim text-sm leading-relaxed space-y-2 font-light">
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Invoicing cut from ~20 min to under 3 min per job.</li>
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Launched in US + MX with full localization.</li>
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Fleet mode added without touching core architecture.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-line border-y border-line">
+          <div class="px-5 py-6">
+            <div class="serif text-4xl text-bone tracking-tightest">85<span class="accent-it text-2xl">%</span></div>
+            <div class="text-[11px] mono text-faint uppercase tracking-[0.15em] mt-2">Faster invoicing</div>
+          </div>
+          <div class="px-5 py-6">
+            <div class="serif text-4xl text-bone tracking-tightest">2</div>
+            <div class="text-[11px] mono text-faint uppercase tracking-[0.15em] mt-2">Countries</div>
+          </div>
+          <div class="px-5 py-6">
+            <div class="serif text-4xl text-bone tracking-tightest">3</div>
+            <div class="text-[11px] mono text-faint uppercase tracking-[0.15em] mt-2">Plan tiers</div>
+          </div>
+          <div class="px-5 py-6">
+            <div class="serif text-4xl text-bone tracking-tightest">$49<span class="accent-it text-2xl">/mo</span></div>
+            <div class="text-[11px] mono text-faint uppercase tracking-[0.15em] mt-2">Starting price</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-x-5 gap-y-2 mt-8 text-xs mono text-faint uppercase tracking-[0.15em]">
+          <span>Next.js</span><span>·</span><span>Supabase</span><span>·</span><span>Tailwind</span><span>·</span><span>Stripe</span><span>·</span><span>Vercel</span><span>·</span><span>WhatsApp API</span>
+        </div>
+
+        <!-- Live invoice preview -->
+        <div class="mt-12 rounded-sm overflow-hidden border border-line">
+          <div class="chrome-bar flex items-center gap-2 px-4 py-3">
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+            <span class="ml-3 text-[11px] mono text-faint">easygarage.app/invoice/EG-0042</span>
+            <span class="ml-auto text-[10px] mono text-bone uppercase tracking-[0.18em]">● Live</span>
+          </div>
+          <div class="p-6 md:p-10 bg-ink">
+            <div class="border border-line bg-panel rounded-sm overflow-hidden">
+              <div class="px-5 py-4 flex items-center justify-between border-b border-line">
+                <div class="flex items-center gap-3">
+                  <div class="rounded-sm bg-bone p-1.5" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                    <img src="easygarage-logo.png" alt="EasyGarage" style="height:18px;width:auto;" onerror="this.style.display='none'" />
+                  </div>
+                  <div>
+                    <div class="text-xs mono text-dim">Invoice · EG-0042</div>
+                    <div class="text-[11px] mono text-faint">Apr 5, 2026</div>
+                  </div>
+                </div>
+                <span class="text-[11px] mono uppercase tracking-[0.15em] text-bone border border-line2 rounded-full px-3 py-1">Paid · Cash</span>
+              </div>
+              <div class="px-5 py-3 border-b border-line flex flex-wrap gap-5 text-xs font-light">
+                <div><span class="text-faint">Customer</span> <span class="text-dim ml-2">Carlos M.</span></div>
+                <div><span class="text-faint">Vehicle</span> <span class="text-dim ml-2">2019 Toyota Camry · ABC-1234</span></div>
+                <div><span class="text-faint">Mileage</span> <span class="text-dim ml-2">85,200 mi</span></div>
+              </div>
+              <div class="px-5 py-4 space-y-2 border-b border-line text-sm font-light">
+                <div class="flex justify-between"><span class="text-dim">Oil change · 5W-30 synthetic</span><span class="text-bone">$65.00</span></div>
+                <div class="flex justify-between"><span class="text-dim">Brake pads · Front axle</span><span class="text-bone">$120.00</span></div>
+                <div class="flex justify-between"><span class="text-dim">Labor · 1.5 hrs</span><span class="text-bone">$90.00</span></div>
+              </div>
+              <div class="px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <button class="text-[11px] mono uppercase tracking-[0.15em] px-3 py-1.5 rounded-full border border-line2 text-dim flex items-center gap-1.5">
+                    <i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp
+                  </button>
+                  <button class="text-[11px] mono uppercase tracking-[0.15em] px-3 py-1.5 rounded-full border border-line2 text-dim flex items-center gap-1.5">
+                    <i data-lucide="printer" class="w-3 h-3"></i> Print
+                  </button>
+                </div>
+                <div class="text-right">
+                  <div class="text-[11px] mono text-faint uppercase tracking-[0.15em]">Total · Tax incl.</div>
+                  <div class="serif text-2xl text-bone tracking-tightest">$302.85</div>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-center mt-8">
+              <a href="https://easygarage.app" target="_blank" rel="noopener"
+                 class="btn btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm">
+                View live app
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- ─── CASE 02: Tali's Auto Repair ─── -->
+    <article id="case-talis" class="case mb-24 reveal">
+      <div class="p-8 md:p-14">
+
+        <div class="flex items-start justify-between gap-6 mb-10">
+          <div class="flex items-start gap-5">
+            <span class="text-xs mono text-faint pt-3">(02)</span>
+            <div>
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <h3 class="serif text-4xl md:text-5xl text-bone tracking-tightest">Tali's Auto Repair</h3>
+                <span class="text-xs mono text-bone uppercase tracking-[0.15em] px-2 py-1 border border-line2 rounded-full">Live · Landing</span>
+              </div>
+              <p class="text-dim text-base leading-relaxed max-w-2xl font-light">
+                A high-converting, professional landing page for an independent auto repair shop in Madison, WI — replacing a bare Google Business listing with a branded online presence.
+              </p>
+            </div>
+          </div>
+          <a href="https://talisautorepair.com" target="_blank" rel="noopener"
+             class="btn btn-ghost hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm whitespace-nowrap">
+            talisautorepair.com
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-10 md:gap-12 mb-12">
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Problem</div>
+            <p class="text-dim text-sm leading-relaxed font-light">
+              No website — just a Google Maps pin and word-of-mouth. Potential customers couldn't find service details, pricing, or a way to book. The shop looked smaller online than it was in person.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Approach</div>
+            <p class="text-dim text-sm leading-relaxed font-light">
+              A single-page site designed for trust: service menu, customer reviews, before/after gallery, map embed, and a WhatsApp CTA. Mobile-first, loads in under 1s.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Outcome</div>
+            <ul class="text-dim text-sm leading-relaxed space-y-2 font-light">
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Online presence live in under a week.</li>
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Direct WhatsApp booking from the page.</li>
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Mobile-first, sub-1-second load.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-x-5 gap-y-2 mb-12 text-xs mono text-faint uppercase tracking-[0.15em]">
+          <span>HTML / CSS</span><span>·</span><span>Tailwind</span><span>·</span><span>Vanilla JS</span><span>·</span><span>Vercel</span>
+        </div>
+
+        <!-- Talis preview -->
+        <div class="rounded-sm overflow-hidden border border-line">
+          <div class="chrome-bar flex items-center gap-2 px-4 py-3">
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+            <span class="ml-3 text-[11px] mono text-faint">talisautorepair.com</span>
+            <span class="ml-auto text-[10px] mono text-bone uppercase tracking-[0.18em]">● Live</span>
+          </div>
+          <div class="p-6 md:p-10 bg-ink">
+            <div class="border border-line bg-panel rounded-sm overflow-hidden">
+              <div class="px-5 py-3 flex items-center justify-between border-b border-line">
+                <div class="bg-bone rounded-sm p-1.5" style="height:30px;display:flex;align-items:center;">
+                  <img src="talis-logo.png" alt="Tali's" style="height:20px;width:auto;" onerror="this.style.display='none'"/>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-[11px] mono text-faint uppercase tracking-[0.15em]">
+                  <span>Services</span><span>Reviews</span><span>Gallery</span>
+                  <span class="px-3 py-1 rounded-full text-ink bg-bone">Book now</span>
+                </div>
+              </div>
+              <div class="px-6 py-10">
+                <div class="text-[11px] mono text-warm uppercase tracking-[0.22em] mb-4">Madison, WI — Est. 2015</div>
+                <div class="serif text-3xl md:text-4xl text-bone tracking-tightest leading-[1.05] mb-3">
+                  Your trusted auto repair<br/>
+                  <span class="italic-serif">shop in Madison.</span>
+                </div>
+                <div class="text-dim text-sm mb-6 max-w-md font-light">
+                  Honest service, fair prices, and repairs done right the first time. Walk-ins welcome.
+                </div>
+                <div class="flex flex-wrap gap-3">
+                  <a href="https://talisautorepair.com" target="_blank" rel="noopener"
+                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs mono uppercase tracking-[0.15em] bg-bone text-ink">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp us
+                  </a>
+                  <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs mono uppercase tracking-[0.15em] text-dim border border-line2">
+                    <i data-lucide="phone" class="w-3.5 h-3.5"></i> (608) 000-0000
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-6">
+                  <span class="text-[11px] mono px-2.5 py-1 rounded-full border border-line text-faint">Oil change</span>
+                  <span class="text-[11px] mono px-2.5 py-1 rounded-full border border-line text-faint">Brakes</span>
+                  <span class="text-[11px] mono px-2.5 py-1 rounded-full border border-line text-faint">AC service</span>
+                  <span class="text-[11px] mono px-2.5 py-1 rounded-full border border-line text-faint">Diagnostics</span>
+                  <span class="text-[11px] mono px-2.5 py-1 rounded-full border border-line text-faint">Tires</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-center mt-8">
+              <a href="https://talisautorepair.com" target="_blank" rel="noopener"
+                 class="btn btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm">
+                View live site
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- ─── CASE 03: EDM Diagnósticos ─── -->
+    <article id="case-edm" class="case mb-24 reveal">
+      <div class="p-8 md:p-14">
+
+        <div class="flex items-start justify-between gap-6 mb-10">
+          <div class="flex items-start gap-5">
+            <span class="text-xs mono text-faint pt-3">(03)</span>
+            <div>
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <h3 class="serif text-4xl md:text-5xl text-bone tracking-tightest">EDM Diagnósticos</h3>
+                <span class="text-xs mono text-warm uppercase tracking-[0.15em] px-2 py-1 border border-line2 rounded-full">Demo · Dashboard</span>
+              </div>
+              <p class="text-dim text-base leading-relaxed max-w-2xl font-light">
+                Interactive management dashboard demo for Excelencia en Diagnóstico Mancera — a medical imaging center specializing in C-arm fluoroscopy, ultrasound, and X-ray. Built to show the client what a custom digital system could look like before committing to development.
+              </p>
+            </div>
+          </div>
+          <span class="btn btn-ghost hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm whitespace-nowrap cursor-default opacity-60">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i> Client demo
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-10 md:gap-12 mb-12">
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Problem</div>
+            <p class="text-dim text-sm leading-relaxed font-light">
+              The clinic tracked appointments, studies, and equipment usage on paper and spreadsheets — no visibility into daily operations, equipment availability, or billing performance.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Approach</div>
+            <p class="text-dim text-sm leading-relaxed font-light">
+              A custom interactive dashboard: revenue by study type, daily appointment queue, equipment status board, and KPIs — tailored to how the clinic actually operates.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Outcome</div>
+            <ul class="text-dim text-sm leading-relaxed space-y-2 font-light">
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Client visualized the system before any dev cost.</li>
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Faster buy-in with a working prototype.</li>
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Full build scoped and ready to develop.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-x-5 gap-y-2 mb-12 text-xs mono text-faint uppercase tracking-[0.15em]">
+          <span>HTML / CSS</span><span>·</span><span>Tailwind</span><span>·</span><span>Chart.js</span><span>·</span><span>Vanilla JS</span>
+        </div>
+
+        <!-- EDM preview -->
+        <div class="rounded-sm overflow-hidden border border-line">
+          <div class="chrome-bar flex items-center gap-2 px-4 py-3">
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+            <span class="ml-3 text-[11px] mono text-faint">edm-diagnosticos · panel de control</span>
+            <span class="ml-auto text-[10px] mono text-warm uppercase tracking-[0.18em]">◐ Demo</span>
+          </div>
+          <div class="p-6 md:p-10 bg-ink">
+            <div class="border border-line bg-panel rounded-sm overflow-hidden">
+              <div class="px-5 py-3 flex items-center justify-between border-b border-line">
+                <div class="text-[11px] mono text-bone uppercase tracking-[0.15em]">EDM · Panel de Control</div>
+                <span class="text-[11px] mono text-faint">Abril 2026</span>
+              </div>
+              <div class="grid grid-cols-3 divide-x divide-line border-b border-line">
+                <div class="px-4 py-5 text-center">
+                  <div class="serif text-2xl text-bone tracking-tightest">$142,800</div>
+                  <div class="text-[10px] mono text-faint uppercase tracking-[0.15em] mt-1">Ingresos / mes</div>
+                  <div class="text-[10px] mono text-bone mt-1">▲ 18%</div>
+                </div>
+                <div class="px-4 py-5 text-center">
+                  <div class="serif text-2xl text-bone tracking-tightest">47</div>
+                  <div class="text-[10px] mono text-faint uppercase tracking-[0.15em] mt-1">Estudios este mes</div>
+                  <div class="text-[10px] mono text-bone mt-1">▲ 9</div>
+                </div>
+                <div class="px-4 py-5 text-center">
+                  <div class="serif text-2xl text-bone tracking-tightest">6</div>
+                  <div class="text-[10px] mono text-faint uppercase tracking-[0.15em] mt-1">Citas pendientes hoy</div>
+                  <div class="text-[10px] mono text-warm mt-1">3 equipos activos</div>
+                </div>
+              </div>
+              <div class="px-5 py-5">
+                <div class="text-[11px] mono text-faint uppercase tracking-[0.18em] mb-3">Cola de estudios — hoy</div>
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs py-2 px-3 border border-line rounded-sm font-light">
+                    <div>
+                      <span class="text-dim">R. Hernández</span>
+                      <span class="text-faint ml-2">· Arco en C fluoroscópico</span>
+                    </div>
+                    <span class="text-[10px] mono uppercase tracking-[0.15em] text-bone px-2 py-0.5 border border-line2 rounded-full">En curso</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs py-2 px-3 border border-line rounded-sm font-light">
+                    <div>
+                      <span class="text-dim">M. García</span>
+                      <span class="text-faint ml-2">· Ultrasonido abdominal</span>
+                    </div>
+                    <span class="text-[10px] mono uppercase tracking-[0.15em] text-warm px-2 py-0.5 border border-line2 rounded-full">Espera</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs py-2 px-3 border border-line rounded-sm font-light">
+                    <div>
+                      <span class="text-dim">J. López</span>
+                      <span class="text-faint ml-2">· Rayos X tórax</span>
+                    </div>
+                    <span class="text-[10px] mono uppercase tracking-[0.15em] text-dim px-2 py-0.5 border border-line2 rounded-full">Completado</span>
+                  </div>
+                </div>
+                <div class="mt-5 pt-4 border-t border-line">
+                  <div class="text-[11px] mono text-faint uppercase tracking-[0.18em] mb-3">Estado de equipos</div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="text-[11px] mono px-2.5 py-1 rounded-full border border-line text-bone">● Arco en C — Disponible</span>
+                    <span class="text-[11px] mono px-2.5 py-1 rounded-full border border-line text-warm">● Ultrasonido — En uso</span>
+                    <span class="text-[11px] mono px-2.5 py-1 rounded-full border border-line text-bone">● Rayos X — Disponible</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- ─── CASE 04: CleanTrack ─── -->
+    <article id="case-cleantrack" class="case reveal">
+      <div class="p-8 md:p-14">
+
+        <div class="flex items-start justify-between gap-6 mb-10">
+          <div class="flex items-start gap-5">
+            <span class="text-xs mono text-faint pt-3">(04)</span>
+            <div>
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <h3 class="serif text-4xl md:text-5xl text-bone tracking-tightest">CleanTrack</h3>
+                <span class="text-xs mono text-warm uppercase tracking-[0.15em] px-2 py-1 border border-line2 rounded-full">Demo · Internal Tool</span>
+              </div>
+              <p class="text-dim text-base leading-relaxed max-w-2xl font-light">
+                Mobile-first attendance tracking for a cleaning company — employees clock in/out from their phones, managers see live hours and generate payroll summaries without touching a spreadsheet.
+              </p>
+            </div>
+          </div>
+          <span class="btn btn-ghost hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm whitespace-nowrap cursor-default opacity-60">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i> Client demo
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-10 md:gap-12 mb-12">
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Problem</div>
+            <p class="text-dim text-sm leading-relaxed font-light">
+              Attendance tracked on paper sign-in sheets and WhatsApp messages. Hours were miscounted, payroll took hours to calculate, and disputes were common.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Approach</div>
+            <p class="text-dim text-sm leading-relaxed font-light">
+              A lightweight single-page app: employees tap in/out from any phone, manager sees a live board, hours auto-calculate, and payroll export is one click — no app store, no install.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-3">Outcome</div>
+            <ul class="text-dim text-sm leading-relaxed space-y-2 font-light">
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Payroll calc reduced from hours to seconds.</li>
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Works on any phone browser — zero friction.</li>
+              <li class="flex gap-3"><span class="text-faint mono">—</span> Full deploy scoped and ready to develop.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-x-5 gap-y-2 mb-12 text-xs mono text-faint uppercase tracking-[0.15em]">
+          <span>HTML / CSS</span><span>·</span><span>Vanilla JS</span><span>·</span><span>Mobile-first</span><span>·</span><span>Spanish</span>
+        </div>
+
+        <!-- CleanTrack preview -->
+        <div class="rounded-sm overflow-hidden border border-line">
+          <div class="chrome-bar flex items-center gap-2 px-4 py-3">
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+            <span class="ml-3 text-[11px] mono text-faint">cleantrack · sistema de asistencia</span>
+            <span class="ml-auto text-[10px] mono text-warm uppercase tracking-[0.18em]">◐ Demo</span>
+          </div>
+          <div class="p-6 md:p-10 bg-ink">
+            <div class="grid md:grid-cols-2 gap-4">
+              <!-- Employee clock-in -->
+              <div class="border border-line bg-panel rounded-sm overflow-hidden">
+                <div class="px-4 py-3 border-b border-line text-[11px] mono text-bone uppercase tracking-[0.15em]">
+                  Employee view
+                </div>
+                <div class="px-4 py-8 text-center">
+                  <div class="serif text-4xl text-bone tracking-tightest">9:04 AM</div>
+                  <div class="text-[11px] mono text-faint uppercase tracking-[0.15em] mt-1 mb-8">Lunes, 5 de Abril</div>
+                  <div class="w-20 h-20 rounded-full mx-auto flex items-center justify-center mb-4 border border-line2 bg-ink">
+                    <i data-lucide="log-in" class="w-7 h-7 text-bone"></i>
+                  </div>
+                  <div class="text-sm font-normal text-bone">Tap to clock in</div>
+                  <div class="text-[11px] mono text-faint uppercase tracking-[0.15em] mt-2">María G. · Limpieza Norte</div>
+                </div>
+              </div>
+              <!-- Manager view -->
+              <div class="border border-line bg-panel rounded-sm overflow-hidden">
+                <div class="px-4 py-3 flex items-center justify-between border-b border-line">
+                  <span class="text-[11px] mono text-bone uppercase tracking-[0.15em]">Manager · Hoy</span>
+                  <span class="text-[11px] mono text-bone">4/5 activos</span>
+                </div>
+                <div class="px-4 py-4 space-y-2.5 text-xs font-light">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-bone"></span><span class="text-dim">María G.</span></div>
+                    <span class="mono text-faint">8:02 AM · 4h 58m</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-bone"></span><span class="text-dim">Pedro R.</span></div>
+                    <span class="mono text-faint">8:15 AM · 4h 45m</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-bone"></span><span class="text-dim">Luisa M.</span></div>
+                    <span class="mono text-faint">9:00 AM · 4h 04m</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-faint"></span><span class="text-faint">Ana K.</span></div>
+                    <span class="mono text-faint">Sin entrada</span>
+                  </div>
+                  <div class="mt-3 pt-3 border-t border-line flex justify-between">
+                    <span class="mono text-faint uppercase tracking-[0.15em]">Total horas hoy</span>
+                    <span class="text-bone font-normal">13h 47m</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ───────────────────────── ABOUT ───────────────────────── -->
+<section id="about" class="relative py-32 border-t border-line">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid md:grid-cols-12 gap-8 mb-20">
+      <div class="md:col-span-4 text-xs mono text-faint uppercase tracking-[0.2em] reveal">
+        (03) — About
+      </div>
+      <h2 class="md:col-span-8 serif text-4xl md:text-6xl text-bone tracking-tightest leading-[1.05] reveal" style="transition-delay:0.06s">
+        I do the strategy,<br/>
+        design and code.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-12 md:gap-16">
+
+      <!-- Left: portrait/name block -->
+      <div class="md:col-span-5 reveal">
+        <div class="border border-line bg-panel rounded-sm aspect-[4/5] max-w-md relative overflow-hidden flex flex-col justify-between p-8 md:p-10 noise">
+          <div class="flex items-center justify-between text-[11px] mono text-faint uppercase tracking-[0.18em]">
+            <span>Founder</span>
+            <span>EG / 2026</span>
+          </div>
+
+          <div class="flex-1 flex items-center justify-center my-8">
+            <div class="w-28 h-28 rounded-full border border-line2 flex items-center justify-center">
+              <span class="serif text-5xl text-bone tracking-tightest">EG</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="serif text-3xl text-bone tracking-tightest mb-1">Forge Digital <span class="text-dim font-normal">by Erick Guzmán</span></div>
+            <div class="text-xs mono text-faint uppercase tracking-[0.18em] mb-6">Independent software studio · US & MX</div>
+            <div class="flex items-center gap-3">
+              <a href="https://www.linkedin.com/in/erick-guzman-592752183/" target="_blank" rel="noopener"
+                 class="u-link text-sm text-dim hover:text-bone">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+              </a>
+              <span class="text-faint">·</span>
+              <a href="https://github.com/wiscofleetworks-cpu" target="_blank" rel="noopener"
+                 class="u-link text-sm text-dim hover:text-bone">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: about text -->
+      <div class="md:col-span-7 reveal" style="transition-delay:0.08s">
+        <div class="space-y-6 text-dim text-lg leading-relaxed font-light max-w-xl">
+          <p>
+            Soy Erick, founder of Forge Digital. I build digital products for small businesses that need serious tools without enterprise cost or agency overhead.
+          </p>
+          <p>
+            My work sits between design, operations and engineering. I talk through the workflow, turn it into a simple interface, and build the system behind it.
+          </p>
+          <p>
+            Based in the US, building in English and Spanish for clients in the US and Mexico.
+          </p>
+        </div>
+
+        <div class="mt-12 border-t border-line pt-8">
+          <div class="text-[11px] mono text-faint uppercase tracking-[0.2em] mb-6">Working style</div>
+          <div class="grid sm:grid-cols-2 gap-x-10 gap-y-4 text-sm text-dim font-light max-w-xl">
+            <div class="flex items-start gap-3 border-b border-line pb-3">
+              <span class="text-faint mono">→</span>
+              Full-stack builds — Next.js, Supabase, Vercel
+            </div>
+            <div class="flex items-start gap-3 border-b border-line pb-3">
+              <span class="text-faint mono">→</span>
+              AI workflows, dashboards and internal tools
+            </div>
+            <div class="flex items-start gap-3 border-b border-line pb-3">
+              <span class="text-faint mono">→</span>
+              Bilingual product thinking — English / Spanish
+            </div>
+            <div class="flex items-start gap-3 border-b border-line pb-3">
+              <span class="text-faint mono">→</span>
+              Direct communication, fast iteration, clear scope
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ───────────────────────── CONTACT ───────────────────────── -->
+<section id="contact" class="relative py-32 border-t border-line overflow-hidden">
+  <div class="absolute inset-0 grid-bg pointer-events-none opacity-60"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="text-xs mono text-faint uppercase tracking-[0.2em] mb-8 reveal">
+      (04) — Get in touch
+    </div>
+
+    <h2 class="serif text-5xl md:text-8xl text-bone tracking-tightest leading-[0.95] max-w-5xl reveal" style="transition-delay:0.06s">
+      Need a system<br/>
+      <span class="italic-serif accent-it">that actually works?</span>
+    </h2>
+
+    <p class="mt-10 text-dim text-lg md:text-xl leading-relaxed max-w-xl font-light reveal" style="transition-delay:0.12s">
+      Cuéntame qué estás tratando de resolver. I'll map the fastest practical path, what it would take to build, and whether I am the right person for it.
+    </p>
+
+    <div class="mt-12 flex flex-wrap items-center gap-4 reveal" style="transition-delay:0.18s">
+      <a href="mailto:erickcopidux@gmail.com"
+         class="btn btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm">
+        Email me
+        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      </a>
+      <a href="https://wa.me/13053339024" target="_blank" rel="noopener"
+         class="btn btn-ghost inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm">
+        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+      </a>
+      <a href="tel:+13053339024"
+         class="btn btn-ghost inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm">
+        <i data-lucide="phone" class="w-3.5 h-3.5"></i> (305) 333-9024
+      </a>
+    </div>
+
+    <div class="mt-20 grid md:grid-cols-3 gap-10 md:gap-16 border-t border-line pt-10 reveal" style="transition-delay:0.22s">
+      <div>
+        <div class="text-[11px] mono text-faint uppercase tracking-[0.2em] mb-2">Email</div>
+        <a href="mailto:erickcopidux@gmail.com" class="u-link text-bone text-base">erickcopidux@gmail.com</a>
+      </div>
+      <div>
+        <div class="text-[11px] mono text-faint uppercase tracking-[0.2em] mb-2">Phone / WhatsApp</div>
+        <a href="tel:+13053339024" class="u-link text-bone text-base">(305) 333-9024</a>
+      </div>
+      <div>
+        <div class="text-[11px] mono text-faint uppercase tracking-[0.2em] mb-2">Based in</div>
+        <div class="text-bone text-base">United States — serving US & MX</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ───────────────────────── FOOTER ───────────────────────── -->
+<footer class="border-t border-line py-12">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+
+    <div class="flex items-center gap-3">
+      <span class="w-2 h-2 bg-bone rounded-full"></span>
+      <span class="serif text-lg text-bone tracking-tightest">Forge Digital <span class="text-dim font-normal">by Erick Guzmán</span></span>
+    </div>
+
+    <p class="text-xs mono text-faint uppercase tracking-[0.18em]">
+      © 2026 · Forge Digital · AI Automation & Custom Software
+    </p>
+
+    <div class="flex items-center gap-5 text-xs mono text-faint uppercase tracking-[0.18em]">
+      <a href="https://github.com/wiscofleetworks-cpu" target="_blank" rel="noopener" class="hover:text-bone transition-colors flex items-center gap-2">
+        <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/erick-guzman-592752183/" target="_blank" rel="noopener" class="hover:text-bone transition-colors flex items-center gap-2">
+        <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ───────────────────────── SCRIPTS ───────────────────────── -->
+<script>
+  lucide.createIcons();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    menu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => menu.classList.add('hidden'));
+    });
+  }
+</script>
+
+</body>
+</html>
